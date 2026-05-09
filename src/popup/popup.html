@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI 答题助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1>AI 答题助手</h1>
+
+  <section class="card">
+    <h2>模型配置</h2>
+    <label>
+      <span>模型源</span>
+      <select id="provider">
+        <option value="minimax">MiniMax</option>
+        <option value="openai_compat">OpenAI 兼容</option>
+      </select>
+    </label>
+    <label id="baseUrlRow" hidden>
+      <span>Base URL</span>
+      <input id="baseUrl" type="text" placeholder="https://api.example.com/v1" />
+    </label>
+    <label>
+      <span>模型名</span>
+      <input id="model" type="text" placeholder="MiniMax-M2" />
+    </label>
+    <label>
+      <span>API Key</span>
+      <input id="apiKey" type="password" placeholder="sk-..." />
+    </label>
+    <div class="btn-row">
+      <button id="saveConfig">保存</button>
+      <button id="testConn">测试连接</button>
+    </div>
+    <div id="configStatus" class="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>执行</h2>
+    <label>
+      <span>任务目标 (可选)</span>
+      <textarea id="userGoal" rows="2" placeholder="默认: 扫描当前页并完成所有可识别题目"></textarea>
+    </label>
+    <div class="btn-row">
+      <button id="startAgent" class="primary">开始答题</button>
+      <button id="stopAgent">停止</button>
+      <button id="clearLogs">清空日志</button>
+      <button id="exportTranscript">导出 LLM 对话</button>
+      <button id="clearTranscript">清空对话</button>
+    </div>
+    <div id="runStatus" class="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>日志</h2>
+    <div id="logs" class="logs"></div>
+  </section>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

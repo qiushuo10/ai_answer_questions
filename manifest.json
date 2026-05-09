@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI 答题助手 (HTML-first)",
+  "version": "0.1.0",
+  "description": "基于 Agent 架构的自动答题扩展。Content 直接把清洗后的 HTML 喂给 LLM,借助 MutationObserver 做变化信号驱动,减少重复 scan。",
+  "permissions": ["activeTab", "storage", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.bundle.js"],
+      "all_frames": false,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "AI 答题助手"
+  }
+}
